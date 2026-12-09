@@ -13,13 +13,13 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T1.1 QROM collision bound in Lean 4 with explicit constant C = 4 <= 64",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2-a44654984c1e-d765d4bf891d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48388687009",
-      "updatedAt": "2026-12-09T19:55:25.830Z",
+      "updatedAt": "2026-12-09T19:55:30.321Z",
       "commentId": 7563494998,
       "needsResume": true
     }
