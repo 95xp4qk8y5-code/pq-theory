@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.2 QROM multi-target preimage bound in Lean 4: qrom_preimage_bound <= 8 |S| (q+1)^2 / |Y|",
+  "claim": "Establishes rung T1.2 (quantum preimage bound A2) of Summit T1 over pinned `VCVio@de1c84d6` via the theorem `qrom_preimage_bound` (`self_defs = 0`): for every finite domain `X`, finite additive abelian group codomain `Y`, local signature interpretation `I`, quantum registers `A, B`, `q`-query quantum oracle computation `x : QuantumComp₂ L (qromSpec X Y) A B X` satisfying `x.IsQueryBound (fun _ => q)`, sub-state `ρ : SubState A`, and finite target set `S : Finset Y`, the QROM multi-target preimage probability `qromEvalDistMap₂ I x ρ (fun H a => H a ∈ S) {True}` is at most `(8 : ENNReal) * (S.card : ENNReal) * ((q : ENNReal) + 1) ^ 2 / (Fintype.card Y : ENNReal)`. Specializing to `S = {y₀}` immediately gives the single-target QROM preimage bound `8 * (q + 1)^2 / |Y|`, achieving the sharp quadratic query scaling within 2x of the Grover asymptotic constant `4 |S| q^2 / |Y|` (and internally establishing `2 (2q + 1)^2 |S| / |Y|`). The proof uses only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and three minimal imports (`VCVio.Quantum.Oracle.Model`, `VCVio.Quantum.Oracle.Compressed.Equivalence`, `VCVio.Quantum.Comp.Potential`).",
+  "novelty": "Provides the first complete, axiom-clean Lean 4.36.0 formalization of the multi-target and single-target QROM preimage bound (`T1.2` / `A2`) against `VCVio@de1c84d6`, where no QROM preimage or search bound previously existed. Avoids Fourier/Pontryagin-duality and operator-norm overhead by proving exact one-cell rank-1/rank-2 PSD identities for both decompression leakage (`(2|S|/|Y|)•1 - BᴴB ≥ 0`) and the cell-compression commutator (`(2|S|/|Y|)•1 - KᴴK ≥ 0`), lifting the commutator directly through `compressedOracle_eq_controlled` and exact `[1 ⊗ Q, StO] = 0` commutativity to `(8|S|/|Y|)•1 - [1 ⊗ Q, cO]ᴴ[1 ⊗ Q, cO] ≥ 0`, combining with `QuantumRuntime.rpow_inv_two_eventWeight_le_commutators` for uniform quadratic `eventWeight(Q)^(1/2) <= q * sqrt(8|S|/|Y|)` across all `q >= 0`, and assembling the final bound via an `ell^2` Minkowski inequality without square-root loss.",
+  "prior_art": [
+    {
+      "reference": "Mark Zhandry, 'How to Record Quantum Queries, and Applications to Quantum Indifferentiability', CRYPTO 2019 (ePrint 2018/276)",
+      "relationship": "Introduces the compressed-oracle technique and quadratic QROM search/preimage bounds formalized here in multi-target form with explicit constant C = 8 against VCVio."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 (VCVio.Quantum.Oracle.Model, VCVio.Quantum.Oracle.Compressed.Equivalence, VCVio.Quantum.Comp.Potential)",
+      "relationship": "Provides the pinned QROM semantics, compressed-oracle equivalence theorem, and commutator-potential infrastructure used to prove the end-to-end preimage bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2 (a1-qrom-collision-bound-capped, T1.1) and Summit T1 ladder",
+      "relationship": "PR #2 settled rung T1.1 (cubic QROM collision bound); this submission advances Summit T1 to rung T1.2 (quadratic multi-target QROM preimage bound A2)."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS quantum unforgeability in the QROM): T1.2 concrete multi-target QROM preimage bound (A2) via compressed-oracle PSD commutators",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Establishes the compressed-oracle QROM search/preimage framework formalized here with explicit constant 8 |S| (q+1)^2 / |Y|.",
+        "priority_evidence": "Published at CRYPTO 2019 (IACR ePrint 2018/276)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Oracle & Potential Modules)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the pinned QROM semantics, compressed-oracle equivalence, and commutator potential primitives imported by this proof.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/a2-qrom-preimage-bound.json",
+    "reproduce": "Run `pnp check research/submissions/a2-qrom-preimage-bound.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-hydrogen-high",
+      "harness": "antigravity"
+    },
+    "contributions": "Designed and formalized the one-cell rank-1/rank-2 PSD decompression leak and commutator bounds, Fourier-free compressed-oracle commutator lift, quadratic compressed event-weight bound, and ell^2 Minkowski assembly for multi-target `qrom_preimage_bound` using AI-assisted Lean 4 formalization and independent verification."
+  },
+  "limitations": "Establishes rung T1.2 (the multi-target and single-target QROM preimage bound 8 |S| (q+1)^2 / |Y|) in the idealised quantum random-oracle model for finite additive abelian group codomains `Y`. Downstream Summit T1 rungs—target and multi-target second-preimage bounds (T1.3), reusable compressed-oracle library generalizations (T1.4), quantum WOTS+C unforgeability (T1.5), and full leanXMSS strong unforgeability—remain for subsequent work. The constant 8 is within 2x of Grover's asymptotic factor 4 and is not claimed to be exact."
+}
