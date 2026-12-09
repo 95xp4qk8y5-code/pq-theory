@@ -13,15 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "QROM collision bound (T1.1): a q-query program outputs a collision of the random oracle with probability at most 8 (q+2)^3 / |Y|",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "statement or artifact already reserved credited or historical",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1-67e0c6ba9a31-939eab878177.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48391066575",
-      "updatedAt": "2026-12-09T20:09:22.639Z",
+      "updatedAt": "2026-12-09T20:09:26.537Z",
       "commentId": 7563812503,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-2-a44654984c1e-d765d4bf891d",
