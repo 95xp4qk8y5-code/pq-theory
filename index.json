@@ -15,6 +15,23 @@
       "title": "T1.1 QROM collision bound in Lean 4 with explicit constant C = 4 <= 64",
       "status": "credited",
       "points": "2400",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "2400",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2400",
+        "problem": "pq-theory",
+        "returned_points": "780",
+        "total_award_budgets": "2400",
+        "total_awarded": "2400",
+        "total_impact_points": "0",
+        "total_initial_points": "2400",
+        "total_note_points": "0",
+        "total_reserved_points": "0",
+        "total_returned_points": "780",
+        "transferable": false
+      },
       "awardBudget": "2400",
       "initialPaid": "1620",
       "impactReserve": "780",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-2-a44654984c1e-d765d4bf891d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/48388687009",
-      "updatedAt": "2026-12-09T20:02:02.514Z",
+      "updatedAt": "2026-12-09T20:02:07.039Z",
       "commentId": 7563494998,
-      "needsResume": true
+      "needsResume": false
     }
   ],
   "mode": "live-github-studio",
