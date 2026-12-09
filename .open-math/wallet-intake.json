@@ -1,0 +1,15 @@
+{
+  "chainId": 61999,
+  "contract": "0x8278381Cded85bF800c04EF30cf412B94760f79f",
+  "deployer": "0xCf2497c49C2eb7702515757ED0B7aff97aCdcF51",
+  "deploymentTx": "0x2f33fdb20223c25b6c73d7a81a0b60d0eb77eb8e6a153ea008bae29179fb5791",
+  "codeHash": "8a843bb389bb19dfe9eab000a132934428b01ea2eeeeb9ea4e9d0c96bb347370",
+  "config": {
+    "version": "wallet-intake-v1",
+    "problem": "pq-theory",
+    "repository": "MuncleUscles/pq-theory",
+    "ledger": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+    "policy": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675"
+  },
+  "clientCommit": "e1847ff8ad5df9197a143efd536747e5d29e50b3"
+}

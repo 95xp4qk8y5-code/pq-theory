@@ -1,0 +1,71 @@
+{
+  "version": 7,
+  "problem": "pq-theory",
+  "repository": "MuncleUscles/pq-theory",
+  "branch": "research",
+  "objective": "Establish machine-checked mathematical proofs, explicit security reductions, and concrete lower bounds or counterexamples EXCLUSIVELY along the defined theory summit ladders on pq-theory over Lean 4.36.0, Mathlib, and the pinned Policy v7 stack (VCVio, QuantumFoundations, EthLib, PolyFun, CompPoly, LeanVM, OptimalOTS, RiscvZkvm). In-scope territory: (1) Summit T1 — quantum strong unforgeability of leanXMSS in the quantum random-oracle model (QROM) with an explicit concrete bound, including its compressed-oracle QROM collision, preimage, and target second-preimage rungs, reusable compressed-oracle library theorems, and WOTS+C unforgeability; (2) Summit T2 — machine-checked 6-round Keccak-f[1600] differential trail weight bounds (>= 74), accepted trail-weight definitions, 2-to-5-round bounds, and sponge distinguishers (B3); and (3) Summit T5 — Reed-Solomon proximity gaps and correlated agreement bounds (Johnson-regime, beyond-Johnson list-size, small-field thresholds, and finite counterexamples). Honest framing: no assumption-free proof of hash or signature security is claimed; security proofs hold in idealised models such as the QROM, and open-problem summits such as T5 may remain unproved indefinitely. OUT OF SCOPE (must be rejected with accept: false): off-ladder side lemmas, textbook restatements, splitting one result across sequential PRs, unverified parameter sweeps, vacuous hypotheses, and work belonging to sibling tracks (pq-evm-blueprints EthLib/EL/CL/EVM refinement; verified-ethereum leanVM/leanPCS/WHIR/STARK aggregation; keccak-proving circuit AND-gate bounds and RMFE; post-quantum-signatures OTS/SPHINCS-/XMSS signature floors and encodings; pq-ratchets EVM/circuit ratchets).",
+  "toolchain": "lean4:4.36.0",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "admission": "open",
+  "notes": "The isolated Lean 4.36.0, Mathlib, and reviewed 8-library Policy v7 verifier checks each submitted theorem, its definitions, and its proof dependencies across six independent proof checkers (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron). GenLayer adjudicates ladder relevance, mathematical contribution, attribution, and nontransferable research credit under the track objective, with deterministic statement_hash milestone bonuses on ResearchV6. Diagnostic research-note submissions are restricted to counterexamples or impossibility findings proving a rung or conjecture false or unprovable (at most one credited note per GitHub account, capped at 30 points).",
+  "mathlib": {
+    "repository": "leanprover-community/mathlib4",
+    "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "libraries": [
+    {
+      "prefix": "EthLib",
+      "repository": "ethereum/EthLib",
+      "commit": "7e6e4b9152463e04e21d1597bcfcd17cd3ca823c"
+    },
+    {
+      "prefix": "VCVio",
+      "repository": "Verified-zkEVM/VCVio",
+      "commit": "de1c84d6a948a3f7f6b379d94dd4358904188b34"
+    },
+    {
+      "prefix": "QuantumFoundations",
+      "repository": "lean-crypto-foundations/QuantumFoundations",
+      "commit": "5ecbeec205ce3e9e4a5b7cb900c181884856ba19"
+    },
+    {
+      "prefix": "PolyFun",
+      "repository": "Verified-zkEVM/PolyFun",
+      "commit": "7f64d8b21a0e52d5f84b1a9477e9e65e44edf429"
+    },
+    {
+      "prefix": "CompPoly",
+      "repository": "Verified-zkEVM/CompPoly",
+      "commit": "afb9b1363984a70f10e24bd597f6ff40ebc8afbb"
+    },
+    {
+      "prefix": "LeanVM",
+      "repository": "leanEthereum/leanVM",
+      "commit": "b813e6792f81be77b6b6bef8baae539a0426fe48"
+    },
+    {
+      "prefix": "OptimalOTS",
+      "repository": "leanEthereum/ots.golf-dev",
+      "commit": "8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c"
+    },
+    {
+      "prefix": "RiscvZkvm",
+      "repository": "Verified-zkEVM/riscv-zkvm",
+      "commit": "b878729f3e58629819283635240d021b5f6c21ac"
+    }
+  ],
+  "checker": "serialized-kernels-v1",
+  "milestones": [
+    {
+      "id": "a1-qrom-collision-bound-capped",
+      "title": "T1.1 Quantum collision bound in the compressed-oracle model (C <= 64)",
+      "statement_hash": "20d40d0284c0590e2369d4669613d940116087cb607ada2e77ea87c3d4deadd4",
+      "bonus_points": 1500,
+      "reserve_bps": 4000
+    }
+  ]
+}
